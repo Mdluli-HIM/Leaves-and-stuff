@@ -25,7 +25,7 @@ export function ProductCard({ product }: ProductCardProps) {
   const router = useRouter();
   const { isFavourite, toggleFavourite } = useDemoFavourites();
 
-  const [isAdding, setIsAddin] = useState(false);
+  const [isAdding, setIsAdding]] = useState(false);
   const [added, setAdded] = useState(false);
 
   const saved = isFavourite(product.id);
@@ -55,7 +55,7 @@ export function ProductCard({ product }: ProductCardProps) {
     if (isUnavailable || isAdding) return;
 
     try {
-      setIsAdding(true);
+      setIsAddingg(true);
 
       await api.post("/cart/items", {
         productId: product.id,
@@ -76,7 +76,7 @@ export function ProductCard({ product }: ProductCardProps) {
         setAdded(false);
       }, 1200);
     } finally {
-      setIsAdding(false);
+      setIsAddingg(false);
     }
   }
 

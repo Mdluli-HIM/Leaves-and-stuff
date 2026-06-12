@@ -16,12 +16,12 @@ export type DemoProduct = {
   id: string;
   slug: string;
   name: string;
-  sku?: string;
-  description?: string;
-  shortDescription?: string;
-  productType?: string;
-  status?: "ACTIVE" | "DRAFT" | "ARCHIVED" | string;
-  availability?:
+  sku: string;
+  description: string;
+  shortDescription: string;
+  productType: string;
+  status: "ACTIVE" | "DRAFT" | "ARCHIVED" | string;
+  availability:
     | "IN_STOCK"
     | "LOW_STOCK"
     | "COMING_SOON"
@@ -29,19 +29,19 @@ export type DemoProduct = {
     | string;
   priceCents: number;
   compareAtPriceCents?: number | null;
-  categoryId?: string;
-  category?: DemoProductCategory;
+  categoryId: string;
+  category: DemoProductCategory;
   strainType?: string;
   strengthLabel?: string;
   sizeLabel?: string;
   brand?: string;
-  tags?: string[];
+  tags:tring[];
   isFeatured?: boolean;
   isAgeRestricted?:oolean;
   isDeliveryAllowed?: boolean;
   isPickupAllowed?: boolean;
   sortOrder: number;
-  images?: DemoProductImage[];
+  images: DemoProductImage[];
 };
 
 export const demoProducts: DemoProduct[] = [

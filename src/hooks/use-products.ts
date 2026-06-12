@@ -1,8 +1,9 @@
 import { useQuery } from "@tanstack/react-query";
 import { api } from "@/lib/api";
-import { demoProducts, type DemoProduct } from "@/lib/demo/demo-products";
+import { demoProducts } from "@/lib/demo/demo-products";
+import type { Product } from "@/types/product";
 
-export type Product = DemoProduct;
+export type { Product };
 
 const isDemoMode = process.env.NEXT_PUBLIC_DEMO_MODE === "true";
 
@@ -25,7 +26,7 @@ function extractProducts(responseData: unknown): Product[] {
     return payload;
   }
 
-  if (payload && Array.isArray(payload.products)) {
+  if (payload  Array.isArray(payload.products)) {
     return payload.products;
   }
 
@@ -49,7 +50,9 @@ export function useProducts() {
     queryKey: ["products"],
     queryFn: async () => {
       if (isDemoMode) {
-        return [...demoProducts].sort((a, b) => a.sortOrder - b.sortOrder);
+        return [...demoProducts].sort(
+          (a, b) => a.sortOrder - b.sortOrder,
+        ) as unknown as Product[];
       }
 
       const response = await api.get("/products");
