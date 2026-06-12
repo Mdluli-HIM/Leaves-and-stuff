@@ -1,11 +1,9 @@
 import { useQuery } from "@tanstack/react-query";
-import { api } from "@/lib/api";
+import { api, IS_DEMO_MODE } from "@/lib/api";
 import { demoProducts } from "@/lib/demo/demo-products";
 import type { Product } from "@/types/product";
 
 export type { Product };
-
-const isDemoMode = process.env.NEXT_PUBLIC_DEMO_MODE !== "false";
 
 function extractProducts(responseData: unknown): Product[] {
   const root = responseData as {
@@ -49,7 +47,7 @@ export function useProducts() {
   return useQuery<Product[]>({
     queryKey: ["products"],
     queryFn: async () => {
-      if (isDemoMode) {
+      if (IS_DEMO_MODE) {
         return [...demoProducts].sort(
           (a, b) => a.sortOrder - b.sortOrder,
         ) as unknown as Product[];
