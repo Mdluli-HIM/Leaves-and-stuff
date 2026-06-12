@@ -5,7 +5,7 @@ import type { Product } from "@/types/product";
 
 export type { Product };
 
-const isDemoMode = process.env.NEXT_PUBLIC_DEMO_MODE === "true";
+consisDemoMode = process.env.NEXT_PUBLIC_DEMO_MODE !== "false";
 
 function extractProducts(responseData: unknown): Product[] {
   const root = responseData as {

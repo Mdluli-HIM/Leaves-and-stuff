@@ -5,7 +5,7 @@ import { demoApiAdapter } from "@/lib/demo/demo-api-adapter";
 export const API_URL =
   process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:5050/api/v1";
 
-export const IS_DEMO_MODE = process.env.NEXT_PUBLIC_DEMO_MODE === "true";
+export const IS_DEMO_MODE = process.env.NEXT_PUBLIC_DEMO_MODE !== "false";
 
 export const api = axios.create({
   baseURL: API_URL,
