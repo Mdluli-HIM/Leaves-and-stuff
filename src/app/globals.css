@@ -1,0 +1,434 @@
+@import "tailwindcss";
+
+:root {
+  --app-bg: #879866;
+  --app-bg-soft: #eef3d8;
+  --surface: #f7f8df;
+  --surface-strong: #fff7c9;
+  --surface-card: #eef2d2;
+  --text-main: #263020;
+  --text-muted: #6f795a;
+  --olive: #879866;
+  --olive-dark: #55643d;
+  --olive-soft: #cbd7a4;
+  --yellow: #f3d21f;
+  --cream: #f7f8df;
+  --line: rgba(38, 48, 32, 0.16);
+  --danger: #ef4444;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--app-bg);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--app-bg);
+  color: var(--text-main);
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+.app-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.app-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* --------------------------------------------------
+   SHARP UI SYSTEM
+   Removes rounded corners across the full web app.
+   Cards, inputs, buttons, badges, panels, images,
+   dashboards and customer UI now use 90-degree corners.
+-------------------------------------------------- */
+
+:root {
+  --radius-none: 0px;
+}
+
+/* Force sharp corners globally */
+*,
+*::before,
+*::after {
+  border-radius: 0 !important;
+}
+
+/* Make form controls consistent too */
+button,
+input,
+select,
+textarea,
+article,
+section,
+aside,
+header,
+footer,
+nav,
+div,
+img {
+  border-radius: 0 !important;
+}
+
+/* --------------------------------------------------
+   PREMIUM CANNABIS RETAIL THEME
+   Inspired by premium cannabis commerce:
+   sharp cards, light grey retail base, charcoal panels,
+   muted gold accents, editorial product-grid feel.
+-------------------------------------------------- */
+
+:root {
+  --app-bg: #242424;
+  --app-bg-soft: #f2f2f0;
+  --surface: #ffffff;
+  --surface-muted: #f7f7f5;
+
+  --text-main: #252525;
+  --text-muted: #77736c;
+
+  --cream: #f7f5ef;
+
+  --olive: #2b2b2b;
+  --olive-dark: #4f4b42;
+
+  --yellow: #c69200;
+  --gold: #c69200;
+  --gold-soft: #f0e2bd;
+
+  --border-soft: #dedbd3;
+  --border-strong: #252525;
+
+  --danger: #c83f36;
+  --success: #267a43;
+}
+
+/* Full sharp UI system */
+*,
+*::before,
+*::after {
+  border-radius: 0 !important;
+}
+
+/* Better page background */
+body {
+  background: var(--app-bg-soft) !important;
+  color: var(--text-main);
+}
+
+/* Premium scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--gold) var(--app-bg-soft);
+}
+
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+*::-webkit-scrollbar-track {
+  background: var(--app-bg-soft);
+}
+
+*::-webkit-scrollbar-thumb {
+  background: var(--gold);
+}
+
+/* Global card/panel feel */
+article,
+section,
+aside {
+  border-color: var(--border-soft);
+}
+
+/* Inputs now feel more like premium retail forms */
+input,
+select,
+textarea {
+  border: 1px solid var(--border-soft) !important;
+  background: #ffffff !important;
+  color: var(--text-main) !important;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #9a968e !important;
+}
+
+/* Buttons feel less playful and more premium */
+button {
+  letter-spacing: -0.02em;
+}
+
+/* Shared utility feel for horizontal chips */
+.app-scrollbar {
+  scrollbar-width: none;
+}
+
+.app-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* --------------------------------------------------
+   PREMIUM FRAMELESS RETAIL REFINEMENT
+-------------------------------------------------- */
+
+:root {
+  --retail-bg: #f3f3f1;
+  --retail-surface: #ffffff;
+  --retail-charcoal: #222222;
+  --retail-black: #171717;
+  --retail-muted: #77736c;
+  --retail-line: #dedbd4;
+  --retail-gold: #c89516;
+  --retail-gold-soft: #efe1bd;
+}
+
+/* Keep the sharp-corner system */
+*,
+*::before,
+*::after {
+  border-radius: 0 !important;
+}
+
+body {
+  background: var(--retail-bg) !important;
+  color: var(--retail-black);
+}
+
+/* Cleaner focus states */
+input:focus,
+button:focus,
+select:focus,
+textarea:focus {
+  outline: none !important;
+}
+
+/* Softer image behaviour */
+img {
+  display: block;
+}
+
+/* --------------------------------------------------
+   FRAMELESS SEARCH INPUT
+   Used for premium homepage / shop search bars.
+-------------------------------------------------- */
+
+.frameless-search-input {
+  border: 0 !important;
+  border-bottom: 1px solid var(--retail-black) !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  padding-left: 0 !important;
+}
+
+.frameless-search-input::placeholder {
+  color: var(--retail-muted) !important;
+}
+
+.frameless-search-wrap {
+  background: transparent !important;
+  border: 0 !important;
+}
+
+/* --------------------------------------------------
+   PREMIUM PAGE UTILITIES
+   Use these across customer pages and dashboards.
+-------------------------------------------------- */
+
+.premium-page {
+  min-height: 100vh;
+  background: var(--retail-bg);
+  color: var(--retail-black);
+}
+
+.premium-container {
+  width: 100%;
+  max-width: 1480px;
+  margin-inline: auto;
+  padding-inline: 20px;
+  padding-block: 24px;
+}
+
+@media (min-width: 768px) {
+  .premium-container {
+    padding-inline: 32px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .premium-container {
+    padding-inline: 40px;
+  }
+}
+
+.premium-section-line {
+  border-top: 1px solid var(--retail-line);
+  border-bottom: 1px solid var(--retail-line);
+}
+
+.premium-card {
+  border: 1px solid var(--retail-line);
+  background: #ffffff;
+  box-shadow: none;
+}
+
+.premium-card-dark {
+  border: 1px solid var(--retail-charcoal);
+  background: var(--retail-charcoal);
+  color: #ffffff;
+  box-shadow: none;
+}
+
+.premium-eyebrow {
+  font-size: 11px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--retail-gold);
+}
+
+.premium-muted {
+  color: var(--retail-muted);
+}
+
+.premium-button-gold {
+  background: var(--retail-gold);
+  color: #ffffff;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  transition:
+    background 180ms ease,
+    color 180ms ease;
+}
+
+.premium-button-gold:hover {
+  background: var(--retail-black);
+}
+
+.premium-button-dark {
+  background: var(--retail-charcoal);
+  color: #ffffff;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  transition:
+    background 180ms ease,
+    color 180ms ease;
+}
+
+.premium-button-dark:hover {
+  background: var(--retail-gold);
+}
+
+.premium-input {
+  border: 0 !important;
+  border-bottom: 1px solid var(--retail-black) !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.premium-input-soft {
+  border: 1px solid var(--retail-line) !important;
+  background: #ffffff !important;
+  box-shadow: none !important;
+}
+
+/* --------------------------------------------------
+   FINAL PREMIUM UI CONSISTENCY PASS
+-------------------------------------------------- */
+
+/* No soft UI anywhere */
+*,
+*::before,
+*::after {
+  border-radius: 0 !important;
+}
+
+/* Remove default browser blue tap/highlight feel */
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Cleaner text selection */
+::selection {
+  background: var(--retail-gold);
+  color: white;
+}
+
+/* Premium focus style */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 1px solid var(--retail-gold) !important;
+  outline-offset: 3px;
+}
+
+/* Remove noisy shadows globally */
+.shadow,
+.shadow-sm,
+.shadow-md,
+.shadow-lg,
+.shadow-xl,
+.shadow-2xl {
+  box-shadow: none !important;
+}
+
+/* Premium divider utility */
+.premium-divider {
+  border-top: 1px solid var(--retail-line);
+}
+
+/* Premium badge base */
+.premium-badge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  padding-inline: 12px;
+  font-size: 10px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+/* --------------------------------------------------
+   PREMIUM DROPDOWNS
+-------------------------------------------------- */
+
+select {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+}
+
+select.premium-input-soft {
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--retail-muted) 50%),
+    linear-gradient(135deg, var(--retail-muted) 50%, transparent 50%);
+  background-position:
+    calc(100% - 18px) 50%,
+    calc(100% - 12px) 50%;
+  background-size:
+    6px 6px,
+    6px 6px;
+  background-repeat: no-repeat;
+  padding-right: 44px;
+}
