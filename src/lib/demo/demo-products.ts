@@ -12,6 +12,14 @@ export type DemoProductCategory = {
   slug: string;
 };
 
+export type DemoProductStatus = "ACTIVE" | "DRAFT" | "ARCHIVED";
+
+export type DemoProductAvailability =
+  | "IN_STOCK"
+  | "LOW_STOCK"
+  | "COMING_SOON"
+  | "SOLD_OUT";
+
 export type DemoProduct = {
   id: string;
   slug: string;
@@ -20,13 +28,8 @@ export type DemoProduct = {
   description: string;
   shortDescription: string;
   productType: string;
-  status: "ACTIVE" | "DRAFT" | "ARCHIVED" | string;
-  availability:
-    | "IN_STOCK"
-    | "LOW_STOCK"
-    | "COMING_SOON"
-    | "SOLD_OUT"
-    | string;
+  status: DemoProductStatus;
+  availability: DemoProductAvailability;
   priceCents: number;
   compareAtPriceCents?: number | null;
   categoryId: string;
@@ -35,9 +38,9 @@ export type DemoProduct = {
   strengthLabel?: string;
   sizeLabel?: string;
   brand?: string;
-  tags:tring[];
+  tags: string[];
   isFeatured?: boolean;
-  isAgeRestricted?:oolean;
+  isAgeRestricted?: boolean;
   isDeliveryAllowed?: boolean;
   isPickupAllowed?: boolean;
   sortOrder: number;

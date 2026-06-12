@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { Check, Heart, ShoppingBag } from "lucide-react";
 import { useState } from "react";
-import type { Product } from "@/hooks/use-products";
+import type { Product } from "@/types/product";
 import { useDemoFavourites } from "@/hooks/use-demo-favourites";
 import { getProductReviewSummary } from "@/lib/demo/product-reviews";
 import { ProductRating } from "@/components/product/product-rating";
@@ -21,20 +21,29 @@ function formatMoney(cents: number) {
   }).format(cents / 100);
 }
 
+function getFirstImage(product: Product) {
+  return (
+    product.images?.[0]?.url ||
+    "/images/demo/products/flower-1.png"
+  );
+}
+
+function getImageAlt(product: Product) {
+  return product.images?.[0]?.altText || product.name;
+}
+
 export function ProductCard({ product }: ProductCardProps) {
   const router = useRouter();
   const { isFavourite, toggleFavourite } = useDemoFavourites();
 
-  const [isAdding, setIsAdding]] = useState(false);
+  const [isAdding, setIsAdding] = useState(false);
   const [added, setAdded] = useState(false);
 
   const saved = isFavourite(product.id);
   const reviewSummary = getProductReviewSummary(product.id);
 
-  const imageUrl =
-    product.images?.[0]?.url || "/images/demo/products/flower-1.png";
-
-  const imageAlt = product.images?.[0]?.altText || product.name;
+  const imageUrl = getFirstImage(product);
+  const imageAlt = getImageAlt(product);
 
   const categoryLabel =
     product.category?.name || product.productType || "Product";
@@ -55,7 +64,7 @@ export function ProductCard({ product }: ProductCardProps) {
     if (isUnavailable || isAdding) return;
 
     try {
-      setIsAddingg(true);
+      setIsAdding(true);
 
       await api.post("/cart/items", {
         productId: product.id,
@@ -76,7 +85,7 @@ export function ProductCard({ product }: ProductCardProps) {
         setAdded(false);
       }, 1200);
     } finally {
-      setIsAddingg(false);
+      setIsAdding(false);
     }
   }
 

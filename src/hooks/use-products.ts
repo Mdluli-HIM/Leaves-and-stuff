@@ -14,7 +14,7 @@ function extractProducts(responseData: unknown): Product[] {
     items?: Product[];
   };
 
-  const payload = root?.data as
+  const payload = root.data as
     | Product[]
     | {
         products?: Product[];
@@ -26,7 +26,7 @@ function extractProducts(responseData: unknown): Product[] {
     return payload;
   }
 
-  if (payload  Array.isArray(payload.products)) {
+  if (payload && Array.isArray(payload.products)) {
     return payload.products;
   }
 
