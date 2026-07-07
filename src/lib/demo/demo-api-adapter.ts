@@ -1,3 +1,4 @@
+import { createDemoAuthResponse } from "@/lib/demo/demo-auth";
 import { demoProducts } from "@/lib/demo/demo-products";
 import type {
   AxiosAdapter,
@@ -810,41 +811,22 @@ export const demoApiAdapter: AxiosAdapter = async (config) => {
 
   if (method === "POST" && path === "/auth/login") {
     const email = String(body.email || "customer@test.com");
-
-    const isAdmin = email.includes("admin");
-    const isDriver = email.includes("driver");
-
-    return ok(config, {
-      user: {
-        id: isAdmin ? "admin-demo" : isDriver ? "driver-demo" : "customer-demo",
-        email,
-        firstName: isAdmin ? "Store" : isDriver ? "Delivery" : "Marcus",
-        lastName: isAdmin ? "Owner" : isDriver ? "Driver" : "Mdluli",
-        phone: isDriver ? "+27831234567" : "+27821234567",
-        role: isAdmin ? "SUPER_ADMIN" : isDriver ? "DRIVER" : "CUSTOMER",
-        status: "ACTIVE",
-        createdAt: nowIso(),
-        updatedAt: nowIso(),
-      },
-      accessToken: "demo-access-token",
-    });
+    return ok(config, createDemoAuthResponse(email), "Demo login successful");
   }
 
   if (method === "POST" && path === "/auth/register") {
-    return created(config, {
-      user: {
-        id: "customer-demo",
-        email: String(body.email || "customer@test.com"),
-        firstName: String(body.firstName || "Marcus"),
-        lastName: String(body.lastName || "Mdluli"),
-        phone: String(body.phone || "+27821234567"),
-        role: "CUSTOMER",
-        status: "ACTIVE",
-        createdAt: nowIso(),
-        updatedAt: nowIso(),
-      },
-      accessToken: "demo-access-token",
-    });
+    const email = String(body.email || "customer@test.com");
+    return created(config, createDemoAuthResponse(email));
+  }
+
+  if (
+    method === "GET" &&
+    (path === "/auth/me" ||
+      path === "/auth/profile" ||
+      path === "/users/me" ||
+      path === "/me")
+  ) {
+    return ok(config, createDemoAuthResponse("customer@test.com").user);
   }
 
   if (method === "GET" && path === "/products") {
